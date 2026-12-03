@@ -105,6 +105,7 @@ if 'gaSrc' in R:
 # --- Fanpage
 ser={}
 for n,et,v in (R.get('fbIns1') or [])+(R.get('fbIns2') or []):
+    if dt.datetime.strptime(et,'%Y-%m-%dT%H:%M:%S%z')>NOW: continue
     d=(dt.date.fromisoformat(et[:10])-DAY).isoformat()
     ser.setdefault(d,{})[n]=v
 days=sorted(d for d in ser if d<=ds(aE))[-90:]
