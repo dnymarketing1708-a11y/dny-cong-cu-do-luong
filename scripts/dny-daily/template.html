@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Công cụ đo lường DNY SPORT</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#14181f;--mut:#5d6675;--line:#e3e6eb;--ok:#14804a;--bad:#c4321f;--c0:#1d5fd6;--c1:#e0782b;--warn:#a26a00}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--panel:#1a1e24;--fg:#e9ecf1;--mut:#9aa3b2;--line:#2b313a;--ok:#4cc38a;--bad:#ff7a66;--c0:#6ea1ff;--c1:#ffa45c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:26px;margin:0;font-weight:650}h2{font-size:19px;margin:0 0 4px}h3{font-size:15px;margin:0 0 10px}
+.mut{color:var(--mut)}.cap{font-size:12.5px;color:var(--mut)}.good{color:var(--ok)}.bad{color:var(--bad)}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.kl{font-size:12.5px;color:var(--mut)}.kv{font-size:28px;font-weight:600;margin:4px 0;font-variant-numeric:tabular-nums}.kc{font-size:12.5px}
+.take{font-size:15px;max-width:75ch}.warn{background:#fff4d6;color:#6b4a00;border-radius:8px;padding:8px 12px;font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap;cursor:pointer}td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.n{text-align:right;white-space:nowrap}.b{font-weight:600}.url{word-break:break-all;min-width:170px}td a{color:inherit}
+.tag{white-space:nowrap;font-size:12px;padding:1px 7px;border-radius:9px;background:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+input,select,button{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--fg)}button{cursor:pointer}
+.chart{position:relative;height:220px}.chart svg{width:100%;height:100%;overflow:visible}.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:3}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:4px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bar{display:inline-block;height:10px;border-radius:2px;background:var(--c0);opacity:.45;margin-right:6px;vertical-align:-1px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
+.out{display:flex;gap:8px;margin-top:8px}.out input{flex:1}
+details summary{cursor:pointer;color:var(--mut);font-size:13px}details li{font-size:12.5px;color:var(--mut)}
+</style></head><body><div class="wrap">
+<header><h1>Công cụ đo lường DNY SPORT</h1><div class="cap" id="per"></div><div class="cap">Cập nhật tự động lúc <b id="upd"></b> · mỗi sáng trước 9h</div></header>
+<div id="errs"></div>
+<p class="take" id="take"></p>
+<nav><a href="#overview">Tổng quan</a><a href="#todo">Việc nên làm</a><a href="#seo">Google Search</a><a href="#catalog">34 danh mục</a><a href="#web">Website</a><a href="#facebook">Fanpage</a><a href="#utm">Tạo link UTM</a></nav>
+<section id="overview"><h2>Tổng quan 28 ngày</h2><div class="grid" id="kpis"></div>
+<p class="cap">Phiên có tương tác: khách ở lại trên 10 giây, xem từ 2 trang hoặc có hành động. Lượt bấm liên hệ là cú bấm vào link Zalo, Messenger, số điện thoại trên website.</p></section>
+<section id="todo"><h2>Việc nên làm tuần này</h2><p class="cap">Tự sinh từ số liệu mới nhất.</p><div class="card tw"><table id="ideas"><thead><tr><th>#</th><th>Mảng</th><th>Đối tượng</th><th>Nên làm</th><th>Căn cứ</th></tr></thead><tbody></tbody></table></div></section>
+<section id="seo"><h2>Google Search</h2>
+<div class="grid2"><div class="card"><h3>Lượt nhấp mỗi ngày</h3><div class="lg"><span><i class="sw" style="background:var(--c0)"></i>Lượt nhấp</span></div><div class="chart" id="ch1"></div></div>
+<div class="card"><h3>Lượt hiển thị mỗi ngày</h3><div class="lg"><span><i class="sw" style="background:var(--c1)"></i>Hiển thị</span></div><div class="chart" id="ch2"></div></div></div>
+<div class="card" style="margin-top:12px"><h3>Từ khóa</h3><div class="tools"><input id="qs" type="search" placeholder="Tìm từ khóa…"><select id="qt"><option value="">Tất cả nhãn</option><option>Sắp lên top</option><option>CTR thấp</option><option>Mới</option><option>Giảm mạnh</option></select><span class="cap" id="qc"></span></div>
+<div class="tw"><table id="qtab"><thead><tr><th data-k="0">Từ khóa</th><th class="n" data-k="1">Nhấp</th><th class="n" data-k="d">± kỳ trước</th><th class="n" data-k="2">Hiển thị</th><th class="n" data-k="3">CTR</th><th class="n" data-k="4">Vị trí</th><th class="n" data-k="6">Vị trí trước</th><th data-k="7">Nhãn</th></tr></thead><tbody></tbody></table></div>
+<button id="qm" style="margin-top:8px">Xem thêm 50 từ khóa</button>
+<p class="cap">“Sắp lên top”: vị trí 11–20, từ 30 hiển thị. “CTR thấp”: đã ở trang 1, từ 100 hiển thị nhưng dưới 1,5% người bấm. “Giảm mạnh”: mất từ 5 lượt nhấp. Bấm tiêu đề cột để sắp xếp.</p></div>
+<div class="card" style="margin-top:12px"><h3>Trang trên Google và lượt xem website</h3><div class="tools"><input id="ps" type="search" placeholder="Tìm đường dẫn…"></div>
+<div class="tw"><table id="ptab"><thead><tr><th data-k="0">Trang</th><th class="n" data-k="1">Nhấp</th><th class="n" data-k="d">± kỳ trước</th><th class="n" data-k="2">Hiển thị</th><th class="n" data-k="3">CTR</th><th class="n" data-k="4">Vị trí</th><th class="n" data-k="6">Lượt xem GA4</th><th class="n" data-k="v">± kỳ trước</th></tr></thead><tbody></tbody></table></div><button id="pm" style="margin-top:8px">Xem thêm 30 trang</button></div></section>
+<section id="catalog"><h2>34 danh mục sản phẩm</h2><div class="card"><div class="tools"><select id="cg"><option value="">Tất cả nhóm</option></select></div>
+<div class="tw"><table id="ctab"><thead><tr><th data-k="0">Danh mục</th><th data-k="1">Nhóm</th><th class="n" data-k="3">Nhấp</th><th class="n" data-k="d">± kỳ trước</th><th class="n" data-k="5">Hiển thị</th><th class="n" data-k="e">± kỳ trước</th><th class="n" data-k="7">Vị trí</th><th class="n" data-k="8">Lượt xem GA4</th><th class="n" data-k="v">± kỳ trước</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="web"><h2>Website (GA4)</h2><div class="card"><h3>Phiên và người dùng mỗi ngày</h3><div class="lg"><span><i class="sw" style="background:var(--c0)"></i>Phiên</span><span><i class="sw" style="background:var(--c1)"></i>Người dùng</span></div><div class="chart" id="ch3"></div></div>
+<div class="grid2" style="margin-top:12px">
+<div class="card tw"><h3>Khách đến từ đâu</h3><table id="chan"><thead><tr><th>Kênh</th><th>Phiên</th><th class="n">Kỳ trước</th><th class="n">Thay đổi</th><th class="n">Tương tác</th></tr></thead><tbody></tbody></table></div>
+<div class="card tw"><h3>Lượt bấm liên hệ</h3><table id="cont"><thead><tr><th>Nút</th><th class="n">Kỳ này</th><th class="n">Kỳ trước</th><th class="n">±</th></tr></thead><tbody></tbody></table></div>
+<div class="card tw"><h3>Trang khách vào đầu tiên</h3><table id="land"><thead><tr><th>Trang đích</th><th class="n">Phiên</th><th class="n">Tương tác</th></tr></thead><tbody></tbody></table></div>
+<div class="card tw"><h3>Thiết bị</h3><table id="dev"><thead><tr><th>Thiết bị</th><th>Phiên</th></tr></thead><tbody></tbody></table><h3 style="margin-top:16px">Khu vực</h3><table id="reg"><thead><tr><th>Tỉnh/thành</th><th>Phiên</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="facebook"><h2>Fanpage DNY SPORT</h2><div class="grid" id="fbk"></div>
+<div class="card" style="margin-top:12px"><h3>Lượt xem nội dung và tương tác mỗi ngày</h3><div class="lg"><span><i class="sw" style="background:var(--c0)"></i>Lượt xem</span><span><i class="sw" style="background:var(--c1)"></i>Tương tác</span></div><div class="chart" id="ch4"></div></div>
+<div class="card tw" style="margin-top:12px"><h3>Bài đăng 28 ngày</h3><div class="tools"><select id="pss"><option value="0">Mới nhất</option><option value="6">Nhiều tương tác nhất</option></select></div><table id="post"><thead><tr><th>Ngày</th><th>Bài đăng</th><th class="n">Cảm xúc</th><th class="n">Bình luận</th><th class="n">Chia sẻ</th><th class="n">Tổng</th></tr></thead><tbody></tbody></table></div>
+<div class="card tw" style="margin-top:12px"><h3>Khách từ Facebook vào website (GA4)</h3><table id="fbs"><thead><tr><th>Nguồn / phương tiện</th><th>Chiến dịch</th><th class="n">Phiên</th><th class="n">Kỳ trước</th></tr></thead><tbody></tbody></table><p class="cap">Chỉ link có gắn UTM mới hiện tên chiến dịch.</p></div></section>
+<section id="utm"><h2>Tạo link Facebook → Website</h2><div class="card"><div class="form">
+<label>Trang đích<select id="up"><option value="">Trang chủ</option></select></label>
+<label>Hoặc dán link khác của dny.com.vn<input id="uc" placeholder="https://dny.com.vn/…"></label>
+<label>Tên chiến dịch<input id="ucp" placeholder="vd: Noel 2026"></label><label>Mã bài đăng<input id="upo" placeholder="vd: HD01"></label>
+<label>Loại bài<select id="um"><option value="o">Bài tự nhiên</option><option value="p">Quảng cáo</option></select></label></div>
+<div class="out"><input id="uo" readonly placeholder="Link có UTM"><button data-c="uo">Sao chép</button></div>
+<div class="out"><input id="us" readonly placeholder="Link rút gọn (trang chủ/danh mục)"><button data-c="us">Sao chép</button></div></div></section>
+<details><summary>Cách đọc số liệu</summary><ul>
+<li>Search Console chậm 2–3 ngày nên kỳ Google kết thúc 3 ngày trước hôm nay; GA4 và fanpage tính đến hôm qua. Mỗi kỳ 28 ngày, so với 28 ngày liền trước.</li>
+<li>Vị trí trung bình tính theo trọng số hiển thị; số nhỏ hơn là lên hạng.</li>
+<li>Lượt xem fanpage là “media views” của Meta, ngày theo giờ Thái Bình Dương nên có thể lệch vài giờ.</li>
+<li>Phiên từ Facebook gồm nguồn facebook.com, m./l./lm.facebook.com, fb, Instagram.</li></ul></details>
+</div>
+<script>
+const D=__DATA__;
+const $=s=>document.querySelector(s),nf=v=>v==null||isNaN(v)?'—':Number(v).toLocaleString('vi-VN'),d1=v=>v==null||isNaN(v)?'—':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+const sp=v=>v==null?'chưa có kỳ trước':(v>0?'▲ +':v<0?'▼ −':'')+Math.abs(v).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+const dm=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const td=(tr,txt,cls)=>{const c=el('td',txt,cls);tr.appendChild(c);return c};
+const dc=(tr,a,b,up=true)=>{const d=(a||0)-(b||0);const c=td(tr,d===0?'±0':(d>0?'+':'−')+nf(Math.abs(d)),'n');if(d)c.classList.add((d>0)===up?'good':'bad');return c};
+$('#upd').textContent=D.updated;const P=D.periods;
+$('#per').textContent='Google: '+dm(P.gsc[0])+'–'+dm(P.gsc[1])+' (so với '+dm(P.gscPrev[0])+'–'+dm(P.gscPrev[1])+') · Website & fanpage: '+dm(P.ga[0])+'–'+dm(P.ga[1]);
+if(D.errors.length){const w=el('div','Một số nguồn chưa tải được hôm nay: '+D.errors.join('; '),'warn');$('#errs').appendChild(w)}
+const K=D.k,dir=v=>v==null?'chưa so sánh được':v>0?'tăng':v<0?'giảm':'giữ nguyên';
+$('#take').textContent='Trong 28 ngày gần nhất, lượt nhấp từ Google '+dir(K.clicksChg)+' '+(K.clicksChg==null?'':d1(Math.abs(K.clicksChg))+'%')+', phiên truy cập website '+dir(K.sessionsChg)+' '+(K.sessionsChg==null?'':d1(Math.abs(K.sessionsChg))+'%')+', và khách đã bấm Zalo/Messenger/gọi điện '+nf(K.contacts)+' lần.';
+function kpi(box,label,val,chg,opt={}){const c=el('div',null,'card');c.appendChild(el('div',label,'kl'));c.appendChild(el('div',val,'kv'));if(chg!==undefined){let t;if(chg==null)t='chưa có kỳ trước';else if(opt.unit!=null)t=(chg>0?'▲ +':chg<0?'▼ −':'')+d1(Math.abs(chg))+opt.unit;else t=sp(chg);const s=el('div',t+' so với kỳ trước','kc');if(chg)s.classList.add((chg>0)===!opt.down?'good':'bad');c.appendChild(s)}box.appendChild(c)}
+const kb=$('#kpis');kpi(kb,'Lượt nhấp Google',nf(K.clicks),K.clicksChg);kpi(kb,'Lượt hiển thị Google',nf(K.impr),K.imprChg);kpi(kb,'Vị trí trung bình (nhỏ là tốt)',d1(K.pos),K.posChg,{unit:'',down:true});kpi(kb,'Phiên truy cập website',nf(K.sessions),K.sessionsChg);kpi(kb,'Tỉ lệ phiên có tương tác',d1(K.engRate)+'%',K.engRateChg,{unit:' điểm'});kpi(kb,'Bấm Zalo / Messenger / gọi',nf(K.contacts),K.contactsChg);kpi(kb,'Lượt xem nội dung fanpage',nf(K.fbViews),K.fbViewsChg);kpi(kb,'Phiên từ Facebook vào web',nf(K.fbSess),K.fbSessChg);
+const fk=$('#fbk');kpi(fk,'Người theo dõi',nf(K.follows));kpi(fk,'Theo dõi mới (28 ngày)',nf(K.newFollows),K.newFollowsChg);kpi(fk,'Tương tác bài viết (28 ngày)',nf(K.fbEng),K.fbEngChg);
+const it=$('#ideas tbody');if(!D.ideas.length){const tr=el('tr');td(tr,'Không có việc gấp nào.','mut').colSpan=5;it.appendChild(tr)}D.ideas.forEach((r,i)=>{const tr=el('tr');td(tr,i+1,'n');td(tr,r[0],'tag');td(tr,r[1],'b');td(tr,r[2]);td(tr,r[3],'mut');it.appendChild(tr)});
+function chart(id,rows,series,mark){const box=$(id);const W=box.clientWidth||600,H=220,m={t:10,r:10,b:24,l:44};if(!rows.length){box.textContent='Chưa có dữ liệu.';return}
+const t=rows.map(r=>Date.parse(r.date+'T00:00:00Z')),x0=Math.min(...t),x1=Math.max(...t),ym=Math.max(1,...rows.flatMap(r=>series.map(s=>r[s.k]||0)));
+const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v/ym)*(H-m.t-m.b);let g='';
+for(let i=0;i<=4;i++){const v=ym*i/4,y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v>=1000?(v/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+'k':Math.round(v)}</text>`}
+const n=Math.max(2,Math.floor(W/90));for(let i=0;i<n;i++){const v=x0+(x1-x0)*i/(n-1),d=new Date(v).toISOString().slice(0,10);g+=`<text x="${X(v)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${dm(d)}</text>`}
+if(mark){const mv=Date.parse(mark+'T00:00:00Z');if(mv>x0&&mv<x1)g+=`<line x1="${X(mv)}" x2="${X(mv)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${X(mv)+4}" y="${m.t+10}" font-size="11" fill="var(--mut)">Kỳ này →</text>`}
+series.forEach((s,i)=>{g+=`<polyline fill="none" stroke="var(--c${s.c})" stroke-width="2" points="${rows.map((r,j)=>X(t[j])+','+Y(r[s.k]||0)).join(' ')}"/>`});
+box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${series.map(s=>s.l).join(', ')}">${g}<line id="vl" y1="${m.t}" y2="${H-m.b}" stroke="var(--mut)" opacity="0"/></svg><div class="tip"></div>`;
+const svg=box.querySelector('svg'),tip=box.querySelector('.tip'),vl=box.querySelector('#vl');
+svg.addEventListener('pointermove',e=>{const rc=svg.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width*W;let j=0,b=1e18;t.forEach((v,k)=>{const d=Math.abs(X(v)-px);if(d<b){b=d;j=k}});const r=rows[j];vl.setAttribute('x1',X(t[j]));vl.setAttribute('x2',X(t[j]));vl.setAttribute('opacity',1);
+tip.innerHTML='';tip.appendChild(el('b',r.date.split('-').reverse().join('/')));series.forEach(s=>{const dv=el('div');const sw=el('i',null,'sw');sw.style.background=`var(--c${s.c})`;dv.appendChild(sw);dv.appendChild(document.createTextNode(s.l+': '+nf(r[s.k])));tip.appendChild(dv)});tip.style.display='block';tip.style.left=Math.min(X(t[j])/W*rc.width+10,rc.width-150)+'px';tip.style.top='4px'});
+svg.addEventListener('pointerleave',()=>{tip.style.display='none';vl.setAttribute('opacity',0)})}
+function charts(){chart('#ch1',D.trend,[{k:'clicks',l:'Lượt nhấp',c:0}],P.gsc[0]);chart('#ch2',D.trend,[{k:'impr',l:'Hiển thị',c:1}],P.gsc[0]);chart('#ch3',D.gaTrend,[{k:'sessions',l:'Phiên',c:0},{k:'users',l:'Người dùng',c:1}],P.ga[0]);chart('#ch4',D.fbTrend,[{k:'views',l:'Lượt xem',c:0},{k:'eng',l:'Tương tác',c:1}],D.fbTrend.length>28?D.fbTrend[D.fbTrend.length-28].date:null)}
+charts();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(charts,200)});
+function sortable(tab,state,draw){tab.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;state.dir=state.k===k?-state.dir:(k==='0'||k==='1'?1:-1);state.k=k;draw()}))}
+const cmp=(get,dir)=>(a,b)=>{const x=get(a),y=get(b);if(typeof x==='string')return dir*x.localeCompare(y,'vi');return dir*((x??-1e9)-(y??-1e9))};
+const Q={k:'2',dir:-1,n:50};function drawQ(){const s=$('#qs').value.toLowerCase(),tg=$('#qt').value;let r=D.queries.filter(q=>(!s||q[0].toLowerCase().includes(s))&&(!tg||q[7]===tg));const g=Q.k==='d'?q=>q[1]-q[5]:q=>q[+Q.k];r.sort(cmp(g,Q.k==='4'||Q.k==='6'?-Q.dir:Q.dir));
+$('#qc').textContent='Hiện '+nf(Math.min(Q.n,r.length))+' / '+nf(r.length)+' từ khóa';const tb=$('#qtab tbody');tb.innerHTML='';r.slice(0,Q.n).forEach(q=>{const tr=el('tr');td(tr,q[0],'b');td(tr,nf(q[1]),'n');dc(tr,q[1],q[5]);td(tr,nf(q[2]),'n');td(tr,d1(q[3])+'%','n');td(tr,d1(q[4]),'n');td(tr,d1(q[6]),'n mut');const c=td(tr,q[7]);if(q[7])c.className='tag '+(q[7]==='Giảm mạnh'?'bad':q[7]==='Mới'?'':'good');tb.appendChild(tr)})}
+$('#qs').addEventListener('input',drawQ);$('#qt').addEventListener('change',drawQ);$('#qm').addEventListener('click',()=>{Q.n+=50;drawQ()});sortable($('#qtab'),Q,drawQ);drawQ();
+const PS={k:'2',dir:-1,n:30};function drawP(){const s=$('#ps').value.toLowerCase();let r=D.pages.filter(p=>!s||p[0].toLowerCase().includes(s));const g=PS.k==='d'?p=>p[1]-p[5]:PS.k==='v'?p=>p[6]-p[7]:p=>p[+PS.k];r.sort(cmp(g,PS.k==='4'?-PS.dir:PS.dir));
+const tb=$('#ptab tbody');tb.innerHTML='';r.slice(0,PS.n).forEach(p=>{const tr=el('tr');const c=td(tr,'','url');const a=el('a',p[0]);a.href='https://dny.com.vn'+(p[0].startsWith('/')?p[0]:'/');a.target='_blank';a.rel='noopener';c.appendChild(a);td(tr,nf(p[1]),'n');dc(tr,p[1],p[5]);td(tr,nf(p[2]),'n');td(tr,d1(p[3])+'%','n');td(tr,d1(p[4]),'n');td(tr,nf(p[6]),'n');dc(tr,p[6],p[7]);tb.appendChild(tr)})}
+$('#ps').addEventListener('input',drawP);$('#pm').addEventListener('click',()=>{PS.n+=30;drawP()});sortable($('#ptab'),PS,drawP);drawP();
+[...new Set(D.cats.map(c=>c[1]))].forEach(g=>$('#cg').appendChild(el('option',g)));
+const CS={k:'3',dir:-1};function drawC(){const gr=$('#cg').value;let r=D.cats.filter(c=>!gr||c[1]===gr);const g=CS.k==='d'?c=>c[3]-c[4]:CS.k==='e'?c=>c[5]-c[6]:CS.k==='v'?c=>c[8]-c[9]:c=>c[+CS.k];r.sort(cmp(g,CS.k==='7'?-CS.dir:CS.dir));
+const tb=$('#ctab tbody');tb.innerHTML='';r.forEach(c=>{const tr=el('tr');const x=td(tr,'','b');const a=el('a',c[0]);a.href='https://dny.com.vn'+c[2];a.target='_blank';a.rel='noopener';x.appendChild(a);td(tr,c[1],'mut');td(tr,nf(c[3]),'n');dc(tr,c[3],c[4]);td(tr,nf(c[5]),'n');dc(tr,c[5],c[6]);td(tr,d1(c[7]),'n');td(tr,nf(c[8]),'n');dc(tr,c[8],c[9]);tb.appendChild(tr)})}
+$('#cg').addEventListener('change',drawC);sortable($('#ctab'),CS,drawC);drawC();
+const barTd=(tr,v,max)=>{const c=td(tr,'');const b=el('span',null,'bar');b.style.width=Math.max(2,v/max*110)+'px';c.appendChild(b);c.appendChild(document.createTextNode(nf(v)))};
+const ct=$('#chan tbody'),cm=Math.max(1,...D.channels.map(c=>c[1]));D.channels.forEach(c=>{const tr=el('tr');td(tr,c[0]);barTd(tr,c[1],cm);td(tr,nf(c[2]),'n');const ch=c[2]?Math.round((c[1]-c[2])/c[2]*1000)/10:null;const x=td(tr,ch==null?'—':(ch>0?'+':ch<0?'−':'±')+d1(Math.abs(ch))+'%','n');if(ch)x.classList.add(ch>0?'good':'bad');td(tr,d1(c[3])+'%','n');ct.appendChild(tr)});
+D.contacts.forEach(c=>{const tr=el('tr');td(tr,c[0]);td(tr,nf(c[1]),'n');td(tr,nf(c[2]),'n');dc(tr,c[1],c[2]);$('#cont tbody').appendChild(tr)});
+D.landing.forEach(l=>{const tr=el('tr');td(tr,l[0],'url');td(tr,nf(l[1]),'n');td(tr,d1(l[2])+'%','n');$('#land tbody').appendChild(tr)});
+const dvm=Math.max(1,...D.devices.map(d=>d[1]));D.devices.forEach(d=>{const tr=el('tr');td(tr,d[0]);barTd(tr,d[1],dvm);$('#dev tbody').appendChild(tr)});
+const rgm=Math.max(1,...D.regions.map(d=>d[1]));D.regions.forEach(d=>{const tr=el('tr');td(tr,d[0]);barTd(tr,d[1],rgm);$('#reg tbody').appendChild(tr)});
+function drawPost(){const k=+$('#pss').value;const r=D.posts.slice();if(k)r.sort((a,b)=>b[6]-a[6]);const tb=$('#post tbody');tb.innerHTML='';r.forEach(p=>{const tr=el('tr');td(tr,dm(p[0]),'mut');const c=td(tr,'');if(p[2].startsWith('https://')){const a=el('a',p[1]);a.href=p[2];a.target='_blank';a.rel='noopener';c.appendChild(a)}else c.textContent=p[1];td(tr,nf(p[3]),'n');td(tr,nf(p[4]),'n');td(tr,nf(p[5]),'n');td(tr,nf(p[6]),'n b');tb.appendChild(tr)})}
+$('#pss').addEventListener('change',drawPost);drawPost();
+if(!D.fbsrc.length){const tr=el('tr');td(tr,'Chưa có phiên từ Facebook.','mut').colSpan=4;$('#fbs tbody').appendChild(tr)}D.fbsrc.slice(0,20).forEach(f=>{const tr=el('tr');td(tr,f[0],'url');td(tr,f[1]);td(tr,nf(f[2]),'n');td(tr,nf(f[3]),'n');$('#fbs tbody').appendChild(tr)});
+D.cats.forEach(c=>{const o=el('option',c[0]);o.value=c[2].slice(1);$('#up').appendChild(o)});
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function utm(){const pg=$('#uc').value.trim()||$('#up').value,cp=$('#ucp').value.trim(),po=$('#upo').value.trim(),k=$('#um').value;if(!cp||!po){$('#uo').value='';$('#us').value='';return}
+let u;try{u=new URL(pg.startsWith('http')?pg:'https://dny.com.vn/'+pg.replace(/^\/+/,''))}catch(e){$('#uo').value='Đường dẫn chưa hợp lệ';return}
+u.searchParams.set('utm_source','facebook');u.searchParams.set('utm_medium',k==='p'?'paid_social':'organic_social');u.searchParams.set('utm_campaign',slug(cp));u.searchParams.set('utm_content',slug(po));$('#uo').value=u.href;
+const m=/^\/([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/.exec(u.pathname);$('#us').value=u.hostname.endsWith('dny.com.vn')&&(m||u.pathname==='/')?'https://dnymarketing1708-a11y.github.io/dny-cong-cu-do-luong/r/?'+k+(m?m[1]:'')+'~'+encodeURIComponent(slug(cp))+'~'+encodeURIComponent(slug(po)):''}
+['up','uc','ucp','upo','um'].forEach(i=>{$('#'+i).addEventListener('input',utm);$('#'+i).addEventListener('change',utm)});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const v=$('#'+b.dataset.c).value;if(v)navigator.clipboard.writeText(v).then(()=>{b.textContent='Đã chép ✓';setTimeout(()=>b.textContent='Sao chép',1500)})}));
+</script></body></html>
