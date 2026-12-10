@@ -27,6 +27,27 @@ def idx(rs,f=lambda k:k):
     for d in o.values(): d['p']=d['w']/d['i'] if d['i'] else None
     return o
 Q=idx(R.get('gscQ')); Q0=idx(R.get('gscQPrev'))
+# Trang nào đang xếp hạng cho từng từ khóa (query + page)
+QP={}
+for x in R.get('gscQP') or []:
+    if len(x['k'])<2: continue
+    d=QP.setdefault(x['k'][0],{}).setdefault(path(x['k'][1]),{'c':0,'i':0})
+    d['c']+=x['c']; d['i']+=x['i']
+def qtop(q):
+    m=QP.get(q)
+    if not m: return None,0
+    tot=sum(v['i'] for v in m.values()) or 1
+    srt=sorted(m.items(),key=lambda kv:-kv[1]['i'])
+    return srt[0][0],sum(1 for u,v in srt if v['i']>=max(10,tot*0.1))
+# Ý định tìm kiếm: Mua (bán hàng) / Thông tin / Thương hiệu
+INFO=re.compile(r'(là gì|là sao|là j\b|như thế nào|thế nào|luật|cách |hướng dẫn|người mới|nghĩa là|tại sao|vì sao|lịch sử|kích thước|bao nhiêu)')
+BUY=re.compile(r'(^|\s)(áo|quần|đồ|đồng phục|may|đặt|mẫu|vải|in|thiết kế|jersey|bộ|xưởng)(\s|$)')
+def intent(q):
+    if re.search(r'\bdny\b|đạt như ý',q): return 'Thương hiệu'
+    if INFO.search(q) or not BUY.search(q): return 'Thông tin'
+    return 'Mua'
+CATP={c[2]:c[0] for c in CFG['cats']}
+def page_buy(p): return p=='/' or p in CATP or p.startswith(('/mau-','/ao-','/quan-','/vai','/dong-phuc'))
 qs=[]
 for q,x in Q.items():
     c,i,p=x['c'],x['i'],x['p']; o=Q0.get(q); ctr=c/i*100 if i else 0
@@ -35,9 +56,10 @@ for q,x in Q.items():
     elif p and 11<=p<=20 and i>=30: lab='Sắp lên top'
     elif p and p<=10 and i>=100 and ctr<1.5: lab='CTR thấp'
     elif not o and i>=20: lab='Mới'
-    qs.append([q,int(c),int(i),round(ctr,1),r1(p),cp,pp,lab])
+    tp,nc=qtop(q)
+    qs.append([q,int(c),int(i),round(ctr,1),r1(p),cp,pp,lab,tp,nc,intent(q)])
 for q,o in Q0.items():
-    if q not in Q and o['c']>=5: qs.append([q,0,0,0.0,None,int(o['c']),r1(o['p']),'Giảm mạnh'])
+    if q not in Q and o['c']>=5: qs.append([q,0,0,0.0,None,int(o['c']),r1(o['p']),'Giảm mạnh',None,0,intent(q)])
 qs.sort(key=lambda r:(-r[2],-r[1])); D['queries']=[r for r in qs if r[2]>=10 or r[1] or r[5] or r[7]][:600]
 P=idx(R.get('gscP'),path); P0=idx(R.get('gscPPrev'),path)
 def vidx(rs):
@@ -126,16 +148,62 @@ for p in R.get('fbPosts') or []:
     sh=(p.get('shares') or {}).get('count',0) or 0
     posts.append([t.isoformat(),title,p.get('permalink_url') or '',rc,cm,sh,rc+cm+sh])
 D['posts']=sorted(posts,key=lambda r:r[0],reverse=True)
-# --- Ideas
-ideas=[]
-for q in sorted([q for q in D['queries'] if q[7]=='Sắp lên top'],key=lambda r:-r[2])[:4]:
-    ideas.append(['SEO',q[0],'Đẩy lên trang 1: đưa từ khóa vào tiêu đề/H1, viết thêm nội dung, gắn link nội bộ từ trang danh mục.',f'Vị trí {vn(q[4],1)} · {vn(q[2])} hiển thị'])
-for p in sorted([p for p in D['pages'] if p[4] and p[4]<=10 and p[2]>=500 and p[3]<1.5],key=lambda r:-r[2])[:3]:
-    ideas.append(['SEO',p[0],'Viết lại tiêu đề và mô tả meta hấp dẫn hơn (nêu “thiết kế theo yêu cầu”, in tên số) để tăng tỉ lệ bấm.',f'{vn(p[2])} hiển thị · CTR {vn(p[3],1)}%'])
-for c in sorted([c for c in cats if c[4]>=5 and c[3]<=c[4]*0.6],key=lambda c:c[3]-c[4])[:3]:
-    ideas.append(['Danh mục',c[0],'Lượt nhấp giảm mạnh: kiểm tra vị trí từ khóa chính, cập nhật mẫu mới và nội dung trang.',f'{c[4]} → {c[3]} nhấp'])
-for c in sorted([c for c in cats if c[5]>=100 and c[5]>=c[6]*1.5],key=lambda c:-(c[5]-c[6]))[:2]:
-    ideas.append(['Danh mục',c[0],'Đang được Google hiển thị nhiều hơn: tranh thủ đăng bài fanpage cho nhóm này.',f'{vn(c[6])} → {vn(c[5])} hiển thị'])
+# --- Ideas (xếp theo mức tác động; từ khóa bán hàng nặng ký hơn từ khóa thông tin)
+def pname(p): return CATP.get(p,p) if p else '—'
+def kws(rs,n=3): return ', '.join('“'+r[0]+'”' for r in rs[:n])+(f' +{len(rs)-n}' if len(rs)>n else '')
+SPORT=[]
+for _n,_g,_p in CFG['cats']:
+    s=_n.lower()
+    for pre in ('đồng phục ','quần và váy ','quần áo ','quần ','áo '):
+        if s.startswith(pre): s=s[len(pre):]; break
+    if len(s)>=3: SPORT.append((s,_p))
+SPORT.sort(key=lambda x:-len(x[0]))
+def qcat(q):
+    return next((p for s,p in SPORT if s in q),None)
+def target(q): return qcat(q[0]) or q[8]
+def wrongpg(q):
+    t=qcat(q[0])
+    return f' Lưu ý: Google đang xếp hạng bằng {q[8]} chứ không phải danh mục {pname(t)}.' if t and q[8] and q[8]!=t else ''
+cand=[]; used=set()
+# 1. Từ khóa bán hàng tụt hạng (đang ở trang 1, tụt từ 1 bậc)
+for q in D['queries']:
+    if q[10]=='Mua' and q[2]>=100 and q[6] and q[6]<=10 and q[4] and q[4]-q[6]>=1:
+        cand.append((q[2]*3,['SEO – tụt hạng',q[0],f'Từ khóa bán hàng bị tụt: xem trang nào vừa vượt lên, cập nhật nội dung và ảnh mẫu mới cho {pname(target(q))}, thêm feedback khách thật, gắn link nội bộ có chữ “{q[0]}” về trang này.'+wrongpg(q),f'Vị trí {vn(q[6],1)} → {vn(q[4],1)} · {vn(q[2])} hiển thị']))
+        used.add(q[0])
+# 2. Cụm "Sắp lên top", gộp theo trang nên xếp hạng
+grp={}
+for q in D['queries']:
+    if q[7]=='Sắp lên top' and q[0] not in used: grp.setdefault(((target(q) if q[10]=='Mua' else q[8]) or q[0],q[10]=='Mua'),[]).append(q)
+for (pg,buy),rs in grp.items():
+    rs.sort(key=lambda r:-r[2]); imp=sum(r[2] for r in rs); used.update(r[0] for r in rs)
+    if buy: act=f'Đẩy cụm {len(rs)} từ khóa lên trang 1 bằng MỘT trang ({pname(pg)}): đưa “{rs[0][0]}” vào tiêu đề/H1, viết đoạn nội dung bao các biến thể, gắn link nội bộ có chữ “{rs[0][0]}” từ trang chủ, trang sản phẩm và bài viết liên quan.'+wrongpg(rs[0])
+    else: act='Bài thông tin sắp lên trang 1: mở bài bằng đoạn 40–60 chữ trả lời thẳng câu hỏi, thêm mục Hỏi đáp, cập nhật ngày; cuối bài gắn link sang danh mục áo liên quan.'
+    cand.append((imp*(2 if buy else 0.5),['SEO – sắp lên top',pname(pg),act,kws(rs)+f' · vị trí {vn(rs[0][4],1)} · {vn(imp)} hiển thị']))
+# 3. Từ khóa bán hàng bị chia cho nhiều trang, hoặc xếp hạng bằng trang sản phẩm thay vì danh mục
+seen=set()
+for q in sorted(D['queries'],key=lambda r:-r[2]):
+    if q[10]!='Mua' or q[2]<100 or q[0] in used or not q[8]: continue
+    t=qcat(q[0])
+    if q[9]<2 and not (t and q[8]!=t): continue
+    pages=sorted(QP[q[0]].items(),key=lambda kv:-kv[1]['i'])[:max(q[9],1)]
+    main=t or next((u for u,_ in pages if u in CATP),pages[0][0])
+    if main in seen: continue
+    seen.add(main)
+    rs=[r for r in D['queries'] if r[10]=='Mua' and r[2]>=30 and r[0] not in used and target(r)==main and r[8]!=main] if t else [q]
+    act=(f'{q[9]} trang của DNY cùng chia lượt hiển thị nên kéo nhau xuống. ' if q[9]>=2 else '')+f'Chọn {pname(main)} làm trang chính cho “{q[0]}”: bớt dùng đúng cụm này ở tiêu đề/H1 các trang sản phẩm, từ mỗi trang sản phẩm gắn link “{q[0]}” về {pname(main)}.'
+    cand.append((sum(r[2] for r in rs)*1.5,['SEO – trang tự cạnh tranh',q[0],act,'Đang xếp hạng: '+' · '.join(f'{u} ({vn(v["i"])})' for u,v in pages)+f' · vị trí {vn(q[4],1)}'+(f' · cùng cụm: {kws(rs[1:],2)}' if len(rs)>1 else '')]))
+# 4. Trang ở trang 1 nhưng ít người bấm
+for p in D['pages']:
+    if p[4] and p[4]<=10 and p[2]>=500 and p[3]<1.5:
+        if page_buy(p[0]): cand.append((p[2]*1.0,['SEO – CTR thấp',p[0],'Viết lại tiêu đề và mô tả meta hấp dẫn hơn (nêu “thiết kế theo yêu cầu”, in tên số, giá từ 180.000đ) để tăng tỉ lệ bấm.',f'{vn(p[2])} hiển thị · CTR {vn(p[3],1)}%']))
+        else: cand.append((p[2]*0.3,['SEO – bài thông tin',p[0],'Google/AI Overviews đã trả lời sẵn nên ít người bấm. Đừng nhồi chữ bán hàng vào tiêu đề: viết đoạn trả lời ngắn ngay đầu bài để được AI trích dẫn tên DNY, thêm Hỏi đáp, và gắn link sang danh mục áo liên quan để có khách.',f'{vn(p[2])} hiển thị · CTR {vn(p[3],1)}%']))
+# 5. Danh mục
+for c in [c for c in cats if c[4]>=5 and c[3]<=c[4]*0.6]:
+    cand.append(((c[4]-c[3])*60,['Danh mục',c[0],'Lượt nhấp giảm mạnh: kiểm tra vị trí từ khóa chính, cập nhật mẫu mới và nội dung trang.',f'{c[4]} → {c[3]} nhấp']))
+for c in [c for c in cats if c[5]>=100 and c[5]>=c[6]*1.5]:
+    cand.append(((c[5]-c[6])*1.0,['Danh mục',c[0],'Đang được Google hiển thị nhiều hơn: tranh thủ đăng bài fanpage cho nhóm này.',f'{vn(c[6])} → {vn(c[5])} hiển thị']))
+cand.sort(key=lambda x:-x[0])
+ideas=[r for _,r in cand[:9]]
 top=sorted(posts,key=lambda r:-r[6])
 if top and top[0][6]>0: ideas.append(['Fanpage',top[0][1],'Bài tương tác tốt nhất 28 ngày: làm tiếp nội dung cùng chủ đề/định dạng.',f'{vn(top[0][6])} tương tác'])
 if K.get('fbViews') and K.get('fbSess') is not None and K['fbSess']/K['fbViews']<0.002:
