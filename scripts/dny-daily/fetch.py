@@ -61,6 +61,7 @@ JOBS={
  'gscDate':('Search Console',lambda:gsc(['date'],gE-88*DAY,gE,1000)),
  'gscQ':('Search Console',lambda:gsc(['query'],gS,gE)),
  'gscQPrev':('Search Console',lambda:gsc(['query'],gPS,gPE)),
+ 'gscQP':('Search Console',lambda:gsc(['query','page'],gS,gE)),
  'gscP':('Search Console',lambda:gsc(['page'],gS,gE)),
  'gscPPrev':('Search Console',lambda:gsc(['page'],gPS,gPE)),
  'gaTrend':('GA4',lambda:ga(['date'],['sessions','totalUsers'],aE-89*DAY,aE)),
